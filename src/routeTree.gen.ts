@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BiasRouteImport } from './routes/bias'
+import { Route as EvidenceRouteImport } from './routes/evidence'
+import { Route as JournalRouteImport } from './routes/journal'
+import { Route as ProposalsRouteImport } from './routes/proposals'
+import { Route as RiskRouteImport } from './routes/risk'
+import { Route as VerdictRouteImport } from './routes/verdict'
+import { Route as VotingRouteImport } from './routes/voting'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BiasRoute = BiasRouteImport.update({
+  id: '/bias',
+  path: '/bias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvidenceRoute = EvidenceRouteImport.update({
+  id: '/evidence',
+  path: '/evidence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProposalsRoute = ProposalsRouteImport.update({
+  id: '/proposals',
+  path: '/proposals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiskRoute = RiskRouteImport.update({
+  id: '/risk',
+  path: '/risk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VerdictRoute = VerdictRouteImport.update({
+  id: '/verdict',
+  path: '/verdict',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VotingRoute = VotingRouteImport.update({
+  id: '/voting',
+  path: '/voting',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bias': typeof BiasRoute
+  '/evidence': typeof EvidenceRoute
+  '/journal': typeof JournalRoute
+  '/proposals': typeof ProposalsRoute
+  '/risk': typeof RiskRoute
+  '/verdict': typeof VerdictRoute
+  '/voting': typeof VotingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bias': typeof BiasRoute
+  '/evidence': typeof EvidenceRoute
+  '/journal': typeof JournalRoute
+  '/proposals': typeof ProposalsRoute
+  '/risk': typeof RiskRoute
+  '/verdict': typeof VerdictRoute
+  '/voting': typeof VotingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bias': typeof BiasRoute
+  '/evidence': typeof EvidenceRoute
+  '/journal': typeof JournalRoute
+  '/proposals': typeof ProposalsRoute
+  '/risk': typeof RiskRoute
+  '/verdict': typeof VerdictRoute
+  '/voting': typeof VotingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/bias'
+    | '/evidence'
+    | '/journal'
+    | '/proposals'
+    | '/risk'
+    | '/verdict'
+    | '/voting'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/bias'
+    | '/evidence'
+    | '/journal'
+    | '/proposals'
+    | '/risk'
+    | '/verdict'
+    | '/voting'
+  id:
+    | '__root__'
+    | '/'
+    | '/bias'
+    | '/evidence'
+    | '/journal'
+    | '/proposals'
+    | '/risk'
+    | '/verdict'
+    | '/voting'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BiasRoute: typeof BiasRoute
+  EvidenceRoute: typeof EvidenceRoute
+  JournalRoute: typeof JournalRoute
+  ProposalsRoute: typeof ProposalsRoute
+  RiskRoute: typeof RiskRoute
+  VerdictRoute: typeof VerdictRoute
+  VotingRoute: typeof VotingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bias': {
+      id: '/bias'
+      path: '/bias'
+      fullPath: '/bias'
+      preLoaderRoute: typeof BiasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evidence': {
+      id: '/evidence'
+      path: '/evidence'
+      fullPath: '/evidence'
+      preLoaderRoute: typeof EvidenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proposals': {
+      id: '/proposals'
+      path: '/proposals'
+      fullPath: '/proposals'
+      preLoaderRoute: typeof ProposalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risk': {
+      id: '/risk'
+      path: '/risk'
+      fullPath: '/risk'
+      preLoaderRoute: typeof RiskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/verdict': {
+      id: '/verdict'
+      path: '/verdict'
+      fullPath: '/verdict'
+      preLoaderRoute: typeof VerdictRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/voting': {
+      id: '/voting'
+      path: '/voting'
+      fullPath: '/voting'
+      preLoaderRoute: typeof VotingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BiasRoute: BiasRoute,
+  EvidenceRoute: EvidenceRoute,
+  JournalRoute: JournalRoute,
+  ProposalsRoute: ProposalsRoute,
+  RiskRoute: RiskRoute,
+  VerdictRoute: VerdictRoute,
+  VotingRoute: VotingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

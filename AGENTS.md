@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep the workspace state in one root-mounted provider, using browser localStorage after hydration, because this application explicitly supports a local shared-device workflow rather than a backend.
+- Keep investment calculations and demonstration fixtures in a browser-safe domain module, so rules can be tested independently of presentation.
+- Use individual content routes with unique head metadata and a shared workspace shell, so all sections are directly navigable.
+- Keep risk/uncertainty and bias presentation separate from committee/report presentation, because each has independently tested domain rules.
+- Gate ballot submission, report visibility and incomplete-workspace exports through shared domain predicates, so alternate UI paths cannot reveal unfinished votes.

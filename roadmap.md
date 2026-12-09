@@ -1,0 +1,12 @@
+# VERDICT
+- [x] Design and all eight application sections
+- [x] Local persistence, proposal/evidence editing, risk models and bias assessment
+- [x] Shared-device voting, final reports and decision journal
+- [x] Tests, responsive workflow verification, README and actual build log
+- [x] Risk and uncertainty modes, expected values and payoff/regret matrix
+- [x] Detailed bias assessment, transparent evidence checklist and voting safeguards
+- [x] Configurable committee, sealed ballots, complete verdict and reassessment journal
+- [x] Premium design refinement and end-to-end checks for all new requirements
+- [x] Complete QA review, truthful test log, limitations and classmate questionnaire
+- [ ] Final public deployment verification and exact Final version commit
+- [ ] Public GitHub URL verification — owner must connect GitHub and make repository public
